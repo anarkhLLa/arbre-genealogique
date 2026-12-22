@@ -44,6 +44,11 @@ input:not([type=checkbox],[type=file]),select{min-height:44px;padding:6px 10px;b
 #pan{flex:1;overflow:auto;display:flex}#pan img{margin:auto;max-width:100%;max-height:100%}#pan.z img{flex:none;align-self:flex-start;max-width:none;max-height:none;width:max(100%,1200px);height:auto;margin:0}
 #fm .row{align-items:center}
 .nt{background:#fff6e4;border-radius:4px;padding:12px 14px;margin:0 0 10px}.nt b{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600}.nt p{white-space:pre-line;overflow-wrap:anywhere;margin:4px 0}.nt small{font-size:15px;color:var(--soft)}.nt button{min-height:44px;font-weight:700;text-decoration:underline}
+.nb{position:absolute;width:52px;height:52px;border-radius:26px;background:#fff6e4;color:var(--ink);border:3px solid #37287a;display:grid;place-items:center;z-index:2}.nb:hover{background:#fff}.nb svg{position:static!important;width:26px;height:26px}
+.fi>h2{padding-right:44px}@media(max-width:480px){.top{padding-right:0;gap:12px}.top h2{font-size:21px}.top .ph{width:96px;height:118px}}
+.cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#dlg.big{width:min(860px,calc(100% - 16px));height:94dvh;max-height:94dvh}#dlg.big .fi{min-height:100%;display:flex;flex-direction:column}#dlg.big #nf{flex:1;display:flex;flex-direction:column}#dlg.big label.grow{flex:1;display:flex;flex-direction:column}#dlg.big textarea{flex:1;min-height:38dvh}
+#dlg.read{background:#fff6e4}.read h2{padding-right:44px}.read article{max-width:68ch;padding:18px 0;border-bottom:1px solid #1d143333}.read article h3{font-size:26px;margin:0 0 4px!important}.read article p{font-size:18px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;margin:12px 0}.read article button{min-height:44px;font-weight:700;text-decoration:underline}
 textarea{display:block;width:100%;min-height:150px;margin-top:4px;padding:10px;border:1px solid #1d143388;border-radius:4px;background:#fff;color:var(--ink);font:16px/1.45 "PT Sans",Arial,sans-serif;resize:vertical}
 @media(max-width:600px){header{padding:10px 12px}header div{gap:6px}header .btn,#edit .btn{padding:4px 9px;font-size:15px}#edit{padding:8px 12px;gap:6px}#edit span{flex-basis:100%}}
 </style></head><body>
@@ -99,7 +104,7 @@ const draw=()=>{const o=box=layout();$('h').textContent=db.titre;
  const ln=(f,k,c)=>{const y=f.g*(H+VG)+H+4,m=y+20+f.l*14;return`<path d="M${f.ax} ${y-4}V${m}H${pos[k].x+W/2}V${pos[k].y}" style="${c}"/>`};
  const on=(f,k)=>!lit||(lit.has(k)&&f.par.some(x=>lit.has(x)));
  let a='',b='';for(const f of o.F)for(const k of f.c)if(lit&&on(f,k))b+=ln(f,k,'stroke:var(--hot);stroke-width:5');else a+=ln(f,k,lit?'opacity:.2':'');
- $('map').innerHTML=`<svg width="${o.w}" height="${o.h}" aria-hidden="true">${a+b}</svg>`+all().sort((p,q)=>pos[p].y-pos[q].y||pos[p].x-pos[q].x).map(k=>`<button class="p${lit&&!lit.has(k)?' dim':''}" data-k="${k}" style="left:${pos[k].x}px;top:${pos[k].y}px">${ph(k)}<b>${esc(P(k).p)}</b><span>${esc(P(k).n)}</span><i>${esc(P(k).y)}</i></button>`).join('')};
+ $('map').innerHTML=`<svg width="${o.w}" height="${o.h}" aria-hidden="true">${a+b}</svg>`+all().sort((p,q)=>pos[p].y-pos[q].y||pos[p].x-pos[q].x).map(k=>`<button class="p${lit&&!lit.has(k)?' dim':''}" data-k="${k}" style="left:${pos[k].x}px;top:${pos[k].y}px">${ph(k)}<b>${esc(P(k).p)}</b><span>${esc(P(k).n)}</span><i>${esc(P(k).y)}</i></button>${P(k).notes?.length?`<button class="nb${lit&&!lit.has(k)?' dim':''}" data-rd="${k}" style="left:${pos[k].x+W-48}px;top:${pos[k].y-10}px" aria-label="Lire les notes sur ${esc(full(k))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path style="stroke:currentColor;stroke-width:2" d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg></button>`:''}`).join('')};
 const trace=k=>{lit=null;if(k){lit=new Set([k]);const up=x=>P(x).par.forEach(q=>{if(!lit.has(q)){lit.add(q);up(q)}}),dn=x=>kids(x).forEach(q=>{if(!lit.has(q)){lit.add(q);dn(q)}});up(k);dn(k)}$('mine').setAttribute('aria-pressed',!!k);$('mine').textContent=k?'Toute la famille':"Lignée d'Antoine";draw()};
 
 // Déplacement et zoom
@@ -117,26 +122,31 @@ addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a)return;cons
  else{moved=99;const o=[...pt].find(([i])=>i!==e.pointerId)[1],d=q=>Math.hypot(q[0]-o[0],q[1]-o[1]);v.x+=(b[0]-a[0])/2;v.y+=(b[1]-a[1])/2;zoomAt(v.z*d(b)/Math.max(1,d(a)),(b[0]+o[0])/2-r.left,(b[1]+o[1])/2-r.top)}
  pt.set(e.pointerId,b)});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{pt.delete(e.pointerId);if(!pt.size)S.classList.remove('drag')});
-$('map').addEventListener('click',e=>{const b=e.target.closest('.p');if(b&&moved<=6)fiche(b.dataset.k);moved=0});
-$('map').addEventListener('focusin',e=>{const b=e.target.closest('.p');if(b?.matches(':focus-visible'))center(b.dataset.k);S.scrollTo(0,0)});
+$('map').addEventListener('click',e=>{const b=e.target.closest('.p,.nb');if(b&&moved<=6)b.dataset.rd?read(b.dataset.rd):fiche(b.dataset.k);moved=0});
+$('map').addEventListener('focusin',e=>{const b=e.target.closest('.p,.nb');if(b?.matches(':focus-visible'))center(b.dataset.k||b.dataset.rd);S.scrollTo(0,0)});
 
 // Fiches
-const G=$('dlg'),show=h=>{$('fi').innerHTML=h;if(!G.open)G.showModal();G.scrollTop=0},docB=d=>`<button class="doc" data-d="${esc(d)}"><img src="${src(db.docs[d].img)}" alt=""><b>${esc(db.docs[d].t)}</b><span>${esc(db.docs[d].s)}</span></button>`;
+const G=$('dlg'),show=(h,c='')=>{G.className=c;$('fi').innerHTML=h;if(!G.open)G.showModal();G.scrollTop=0},docB=d=>`<button class="doc" data-d="${esc(d)}"><img src="${src(db.docs[d].img)}" alt=""><b>${esc(db.docs[d].t)}</b><span>${esc(db.docs[d].s)}</span></button>`;
 const rel=(t,a)=>a.length?`<h3>${t}</h3><div class="row">${a.map(k=>`<button class="btn full" data-go="${k}">${esc(full(k))}</button>`).join('')}</div>`:'';
 const fiche=k=>{const q=P(k),ds=q.docs.filter(d=>db.docs[d]);show(`<div class="top">${ph(k)}<h2>${esc(q.p)} <span>${esc(q.n)}</span></h2></div>`
  +(editing?`<div class="row"><button class="btn full" data-ed="${k}">Modifier la fiche</button>${[['child','+ Enfant'],['mate','+ Conjoint'],...(q.par.length<2?[['parent','+ Parent']]:[]),...(q.par.length?[['sib','+ Frère ou sœur']]:[])].map(([a,t])=>`<button class="btn" data-new="${a}" data-of="${k}">${t}</button>`).join('')}</div><br>`:'')
  +(q.f.length?`<dl>${q.f.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:'<p>Dates et lieux à compléter.</p>')
- +`<h3>Anecdotes et notes</h3>${(q.notes||[]).map((n,i)=>`<div class="nt"><b>${esc(n.t)}</b><p>${esc(n.x)}</p>${n.s?`<small>Raconté par ${esc(n.s)}</small>`:''}${editing?`<div><button data-note="${k}" data-i="${i}">Modifier</button></div>`:''}</div>`).join('')}<button class="btn" data-note="${k}">+ Anecdote, info ou note</button>`
+ +`<h3>Anecdotes et notes</h3>${(q.notes||[]).map(n=>`<div class="nt"><b>${esc(n.h||n.t)}</b><p class="cut">${esc(n.x)}</p>${n.s?`<small>Raconté par ${esc(n.s)}</small>`:''}</div>`).join('')}<div class="row">${q.notes?.length?`<button class="btn full" data-read="${k}">Lire en entier</button>`:''}<button class="btn" data-note="${k}">+ Écrire une note</button></div>`
  +rel('Parents',q.par)+rel('En couple avec',mates(k))+rel('Enfants',kids(k))+rel('Frères et sœurs',sibs(k))+(ds.length?`<h3>Documents</h3><div class="ds">${ds.map(docB).join('')}</div>`:'')+`<p><button class="btn" data-tr="${k}">Montrer sa lignée</button></p>`)};
 let N=null,next=null;
-const note=(k,i)=>{const n=i===undefined?{t:'Anecdote',x:'',s:''}:P(k).notes[i];N={k,i};
- show(`<h2>${i===undefined?'Ajouter sur la fiche de':'Modifier la note de'} ${esc(full(k))}</h2><form id="nf"><label>Type<select id="n-t">${['Anecdote','Info','Note'].map(t=>`<option${t===n.t?' selected':''}>${t}</option>`).join('')}</select></label><label>Texte<textarea id="n-x" required>${esc(n.x)}</textarea></label><label>Raconté par (facultatif)<input id="n-s" value="${esc(n.s)}" placeholder="Gilberte"></label><p class="note">La page est publique : évitez les détails privés sur les personnes vivantes.</p><p class="err" id="n-e" role="alert"></p><p class="row"><button class="btn full">Enregistrer</button><button type="button" class="btn" id="n-c">Fermer sans enregistrer</button>${i===undefined?'':'<button type="button" class="btn err" id="n-d">Supprimer</button>'}</p></form>`);$('n-x').focus()};
-const saveNote=()=>{const x=$('n-x').value.trim();if(!x)return $('n-e').textContent='Écrivez un texte.';const {k,i}=N,n={t:$('n-t').value,x,s:$('n-s').value.trim()};change(()=>{const a=P(k).notes??=[];i===undefined?a.push(n):a[i]=n});fiche(k)};
+const KN='arbre-note';
+const read=k=>show(`<h2>Notes sur ${esc(full(k))}</h2>${(P(k).notes||[]).map((n,i)=>`<article><h3>${esc(n.h||n.t)}</h3><small>${esc([n.h?n.t:'',n.s?'raconté par '+n.s:''].filter(Boolean).join(', '))}</small><p>${esc(n.x)}</p><button data-note="${k}" data-i="${i}">Modifier</button></article>`).join('')}<p class="row"><button class="btn full" data-note="${k}">+ Écrire une note</button><button class="btn" data-go="${k}">Voir sa fiche</button></p>`,'big read');
+const note=(k,i)=>{let n=i===undefined?{t:'Anecdote',h:'',x:'',s:''}:P(k).notes[i],old=false;N={k,i};
+ try{const d=JSON.parse(ls.get(KN));if(d?.k===k&&d.i===i){n=d.n;old=true}}catch{}
+ show(`<h2>${i===undefined?'Nouvelle note sur':'Modifier la note sur'} ${esc(full(k))}</h2><form id="nf"><div class="two"><label>Titre<input id="n-h" value="${esc(n.h)}" placeholder="Son enfance à Esquelbecq"></label><label>Type<select id="n-t">${['Anecdote','Info','Note'].map(t=>`<option${t===n.t?' selected':''}>${t}</option>`).join('')}</select></label></div><label class="grow">Texte<textarea id="n-x" required>${esc(n.x)}</textarea></label><label>Raconté par (facultatif)<input id="n-s" value="${esc(n.s)}" placeholder="Gilberte"></label><p class="note">${old?'Texte non enregistré retrouvé. ':''}La page est publique : évitez les détails privés sur les personnes vivantes.</p><p class="err" id="n-e" role="alert"></p><p class="row"><button class="btn full">Enregistrer</button><button type="button" class="btn" id="n-c">Fermer sans enregistrer</button>${i===undefined?'':'<button type="button" class="btn err" id="n-d">Supprimer</button>'}</p></form>`,'big');$(n.x?'n-x':'n-h').focus()};
+const noteVal=()=>({t:$('n-t').value,h:$('n-h').value.trim(),x:$('n-x').value.trim(),s:$('n-s').value.trim()});
+document.addEventListener('input',e=>{if($('nf')?.contains(e.target))ls.set(KN,JSON.stringify({...N,n:noteVal()}))});
+const saveNote=()=>{const n=noteVal();if(!n.x)return $('n-e').textContent='Écrivez un texte.';const {k,i}=N;change(()=>{const a=P(k).notes??=[];i===undefined?a.push(n):a[i]=n});ls.del(KN);read(k)};
 const papers=()=>show(`<h2>Les papiers de famille</h2><p>Touchez un document pour l'agrandir.</p><div class="ds">${Object.keys(db.docs).map(docB).join('')}</div>`);
 const vz=z=>{$('pan').classList.toggle('z',z);$('vz').textContent=z?'Réduire':'Agrandir'};
 
 // Modifications
-const status=t=>{$('st').textContent=t||(dirty?'Modifications enregistrées sur cet appareil, pas encore publiées':'Touchez une personne pour la modifier');$('undo').disabled=!hist.length;$('pub').disabled=!dirty};
+const status=t=>{$('st').textContent=t||(dirty?'Modifications enregistrées sur cet appareil, pas encore publiées':'Touchez une personne pour la modifier');$('undo').disabled=!hist.length;$('pub').disabled=!dirty&&!!tok};
 const save=()=>{dirty=true;const ok=ls.set(KD,JSON.stringify({base:pubd.rev,db}));draw();status(ok?'':"Mémoire de l'appareil pleine : publiez maintenant pour ne rien perdre")};
 const change=fn=>{hist.push(clone(db));if(hist.length>30)hist.shift();fn();lit=null;save()};
 const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -170,47 +180,66 @@ const submit=()=>{const a=$('f-a').value,b=$('f-b').value,err=t=>$('f-e').textCo
   if(F.child){const c=P(F.child);if(c.par.length<2)c.par.push(k);if(c.par.length===2)couple(...c.par)}});
  fiche(k);center(k)};
 const add=(t,k)=>{if(t==='child'){const m=mates(k);form(null,{t:'Enfant de '+full(k),par:m.length===1?[k,m[0]]:[k]})}else if(t==='mate')form(null,{t:'Conjoint de '+full(k),mate:k});else if(t==='parent')form(null,{t:'Parent de '+full(k),child:k});else form(null,{t:'Frère ou sœur de '+full(k),par:[...P(k).par]})};
-const login=()=>{show(`<h2>Modifier l'arbre</h2><form id="lg"><label>Mot de passe<input id="pw" type="password" autocomplete="off" required></label><p class="err" id="pe" role="alert"></p><button class="btn full">Entrer</button></form>`);$('pw').focus()};
+const login=()=>{show(`<h2>Modifier l'arbre</h2><form id="lg"><label>Mot de passe<input id="pw" type="password" autocomplete="off" required></label><p class="note">VDK pour modifier sur cet appareil. La phrase de publication permet aussi de publier.</p><p class="err" id="pe" role="alert"></p><button class="btn full">Entrer</button></form>`);$('pw').focus()};
 const mode=on=>{editing=on;$('edit').hidden=!on;$('mod').textContent=on?'Terminer':'Modifier';status()};
 
 // Publication sur GitHub
 const own=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||'',api=`https://api.github.com/repos/${own}/${repo}/contents/`;
 const b64=s=>{const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(r)};
 const call=async(p,t,o={})=>{const r=await fetch(api+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+t,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});if(!r.ok){const e=Error(r.status);e.s=r.status;throw e}return r.json()};
-const publish=()=>show(`<h2>Publier pour toute la famille</h2><p>Vos changements seront visibles par toutes les personnes qui ouvrent la page.</p><form id="pf"><label>Jeton GitHub<input id="tk" type="password" autocomplete="off" required value="${esc(ls.get(KT)||'')}"></label><label class="chk"><input type="checkbox" id="kp"${ls.get(KT)?' checked':''}>Garder le jeton sur cet appareil</label>
- <p class="note">À créer une seule fois sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub</a> : « Only select repositories » avec ${esc(repo||'ce dépôt')}, puis permission « Contents » en « Read and write ». Ne le donnez à personne.</p><p class="err" id="ee" role="alert"></p><button class="btn full" id="go">Publier</button></form><p class="note">Sans jeton : bouton « Fichier », enregistrez vos changements et envoyez-les à Antoine.</p>`);
+const okT=t=>/^(github_pat_|ghp_)\w{20,}$/.test(t);let tok=ls.get(KT)||'',vault=null;if(!okT(tok)){tok='';ls.del(KT)}
+// Le jeton est chiffré avec la phrase de publication (PBKDF2 + AES-GCM) avant d'être mis en ligne dans jeton.json
+const norm=s=>s.trim().toLowerCase(),bin=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const key=async(p,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(p)),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const lock=async(p,t)=>{const s=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12));return{s:bin(s),i:bin(i),c:bin(await crypto.subtle.encrypt({name:'AES-GCM',iv:i},await key(p,s),new TextEncoder().encode(t)))}};
+const unlock=async p=>{if(!vault)return'';try{const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(vault.i)},await key(p,unb(vault.s)),unb(vault.c)));return okT(t)?t:''}catch{return''}};
+const phrase=()=>{const c='bcdfgklmnprstvzj',v='aeiou',n=m=>{let x;do x=crypto.getRandomValues(new Uint8Array(1))[0];while(x>=256-256%m);return x%m};return Array.from({length:5},()=>c[n(16)]+v[n(5)]+c[n(16)]+v[n(5)]).join('-')};
+const publish=(m,err='')=>{const how=tok?'ready':m||(vault?'pass':'setup'),e=`<p class="err" id="ee" role="alert">${esc(err)}</p>`;
+ if(how==='ready')show(`<h2>Publier pour toute la famille</h2><p>Vos changements seront visibles par toutes les personnes qui ouvrent la page.</p><form id="pf">${e}<button class="btn full" id="go">Publier</button></form>`);
+ else if(how==='pass')show(`<h2>Publier pour toute la famille</h2><form id="pf"><label>Phrase de publication<input id="pp" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>${e}<p class="row"><button class="btn full" id="go">Publier</button><button type="button" class="btn" id="setup">Remplacer le jeton</button></p></form><p class="note">Sans la phrase : bouton « Fichier », enregistrez vos changements et envoyez-les à Antoine.</p>`);
+ else show(`<h2>Régler la publication, une seule fois</h2><p>Ensuite, la phrase ci-dessous suffira sur tous les appareils. Plus personne n'aura à coller le jeton.</p><form id="pf"><label>1. Jeton GitHub<input id="tk" name="jeton-github" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="github_pat_…" style="-webkit-text-security:disc"></label>
+ <p class="note">À créer sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub</a> : « Only select repositories », ${esc(repo||'ce dépôt')}, puis permission « Contents » en « Read and write ».</p>
+ <label>2. Phrase de publication, à noter<input id="np" autocomplete="off" autocapitalize="none" spellcheck="false" required minlength="16" value="${phrase()}"></label><p class="note">Vous pouvez la changer : 16 caractères au moins, pas une phrase connue. VDK est trop court : n'importe qui le trouverait et pourrait écrire sur votre GitHub.</p>${e}<button class="btn full" id="go">Enregistrer</button></form>`)};
 let force=false;
-const send=async()=>{const t=$('tk').value.trim(),go=$('go'),say=m=>{const e=$('ee');if(e)e.textContent=m};go.disabled=true;say('');go.textContent='Publication…';
- try{const [m,cur]=[await call('data.json',t),await call('data.json',t,{raw:1})];
+const send=async()=>{const go=$('go'),setup=!!$('tk'),np=$('np')?.value||'',say=m=>{const e=$('ee');if(e)e.textContent=m};const lbl=go.textContent;let t=tok;go.disabled=true;say('');go.textContent='Un instant…';
+ try{if(setup){t=$('tk').value.trim();if(!okT(t))return say("Ce n'est pas un jeton GitHub : il doit commencer par github_pat_. Copiez-le en entier.");if(norm(np).length<16)return say('La phrase doit faire au moins 16 caractères.')}
+  else if($('pp')){t=await unlock($('pp').value);if(!t)return say('Phrase incorrecte.')}
+  if(setup){const v=await lock(np,t);let sha;try{sha=(await call('jeton.json',t)).sha}catch(e){if(e.s!==404)throw e}
+   await call('jeton.json',t,{method:'PUT',body:JSON.stringify({message:'Réglage de la publication',content:b64(JSON.stringify(v)),...(sha&&{sha})})});vault=v}
+  tok=t;if(setup)ls.set(KT,t);
+  const key2=setup?`<p>Votre phrase de publication, à noter et à donner seulement aux proches de confiance :</p><p><b style="font-size:22px">${esc(norm(np))}</b></p><p>Elle remplace VDK et le jeton. Elle marchera sur les autres appareils dans une à deux minutes.</p>`:'';
+  if(!dirty){status();show('<h2>C\'est réglé</h2>'+key2);return}
+  const [m,cur]=[await call('data.json',t),await call('data.json',t,{raw:1})];
   if(cur.rev!==pubd.rev&&!force){force=true;say("Quelqu'un a publié entre-temps. Rechargez la page pour voir sa version, ou touchez Publier à nouveau pour la remplacer par la vôtre.");return}
   const out=clone(db);for(const o of[...Object.values(out.people),...Object.values(out.docs)])if(/^data:/.test(o.img||'')){const f=`photos/${uid()}.jpg`;await call(f,t,{method:'PUT',body:JSON.stringify({message:'Ajout d’une photo',content:o.img.split(',')[1]})});o.img=f}
   out.rev=Date.now();await call('data.json',t,{method:'PUT',body:JSON.stringify({message:"Mise à jour de l'arbre",content:b64(JSON.stringify(out,null,1)),sha:m.sha})});
-  $('kp').checked?ls.set(KT,t):ls.del(KT);force=false;
+  force=false;
   // La version locale reste affichée jusqu'à la mise en ligne
-  ls.set(KD,JSON.stringify({sent:out.rev,db:{...clone(db),rev:out.rev}}));db.rev=out.rev;pubd=clone(db);dirty=false;hist=[];status('Publié');show('<h2>C\'est publié</h2><p>La famille verra les changements dans une à deux minutes.</p>')
- }catch(e){say(e.s===401?'Jeton refusé ou expiré.':e.s===403||e.s===404?"Ce jeton n'a pas le droit d'écrire dans ce dépôt.":e.s===409||e.s===422?'La version a changé pendant l\'envoi. Réessayez.':'Publication impossible. Vérifiez la connexion et réessayez.')}
- finally{go.disabled=false;go.textContent='Publier'}};
+  ls.set(KD,JSON.stringify({sent:out.rev,db:{...clone(db),rev:out.rev}}));db.rev=out.rev;pubd=clone(db);dirty=false;hist=[];status('Publié');show('<h2>C\'est publié</h2><p>La famille verra les changements dans une à deux minutes.</p>'+key2)
+ }catch(e){if([401,403,404].includes(e.s)){tok='';ls.del(KT);const m=e.s===401?'GitHub refuse ce jeton : il est mal copié, supprimé ou expiré.':`Ce jeton n'a pas le droit d'écrire ici. Vérifiez qu'il est limité au dépôt ${repo} avec « Contents » en « Read and write ».`;setup?say(m):publish('setup',m)}else say(e.s===409||e.s===422?'La version a changé pendant l\'envoi. Réessayez.':'Publication impossible. Vérifiez la connexion et réessayez.')}
+ finally{go.disabled=false;go.textContent=lbl}};
 const files=()=>show(`<h2>Fichier de l'arbre</h2><p>Enregistrez une copie complète, ou ouvrez celle qu'on vous a envoyée.</p><p><button class="btn full" id="ex">Enregistrer une copie</button></p><label>Ouvrir une copie<input type="file" id="im" accept=".json,application/json"></label><p class="err" id="ie" role="alert"></p>${dirty?'<h3>Revenir à la version en ligne</h3><button class="btn" id="rs">Abandonner mes changements</button>':''}`);
 const valid=d=>{if(!d?.people||!Array.isArray(d.couples)||!d.docs)throw 0;const ok=/^\w+$/;for(const k in d.people){const q=d.people[k];if(!ok.test(k)||typeof q.p!=='string'||typeof q.n!=='string'||!Array.isArray(q.f)||!Array.isArray(q.docs)||!Array.isArray(q.par)||q.par.some(x=>!Object.hasOwn(d.people,x))||(q.notes!==undefined&&!Array.isArray(q.notes)))throw 0}if(d.couples.some(c=>c.length!==2||c.some(x=>!Object.hasOwn(d.people,x))))throw 0;return d};
 
 document.addEventListener('submit',async e=>{e.preventDefault();const i=e.target.id;
  if(i==='fm')submit();else if(i==='nf')saveNote();else if(i==='pf')send();
- else if(i==='lg'){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value.trim())))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===HASH){G.close();mode(true);const f=next;next=null;f?.()}else{$('pe').textContent='Mot de passe incorrect.';$('pw').select()}}});
+ else if(i==='lg'){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value.trim())))].map(x=>x.toString(16).padStart(2,'0')).join('');let ok=h===HASH;if(!ok&&vault){$('pe').textContent='Vérification…';const t=await unlock($('pw').value);if(t){tok=t;ok=true}}if(!$('pw'))return;if(ok){G.close();mode(true);const f=next;next=null;f?.()}else{$('pe').textContent='Mot de passe incorrect.';$('pw').select()}}});
 document.addEventListener('change',async e=>{const i=e.target.id,f=e.target.files?.[0];if(!f)return;
  if(i==='f-i'||i==='f-d'){const my=F;my.busy=true;try{const d=await shrink(f,i==='f-i'?500:1500);if(i==='f-i'){my.img=d;$('f-pv').innerHTML=`<img src="${d}" alt="Nouvelle photo" height="90">`;$('f-x').hidden=false}else my.ndoc=d}catch{$('f-e').textContent="Cette image ne peut pas être lue. Essayez en JPEG ou PNG."}my.busy=false}
  if(i==='im')try{const d=valid(JSON.parse(await f.text()));change(()=>{db={...d,rev:db.rev}});G.close();see()}catch{$('ie').textContent="Ce fichier n'est pas une copie de l'arbre."}});
 document.addEventListener('click',e=>{if(e.target===G&&!$('fm')&&!$('nf'))return G.close();if(e.target.id==='vi')return vz(!$('pan').classList.contains('z'));const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go){fiche(d.go);center(d.go)}else if(d.d){$('vi').src=src(db.docs[d.d].img);$('vi').alt=db.docs[d.d].t;$('vt').textContent=db.docs[d.d].t;vz(false);$('vue').showModal()}
- else if(d.tr){G.close();trace(d.tr);see()}else if(d.ed)form(d.ed);else if(d.new)add(d.new,d.of);else if(d.note){const go=()=>note(d.note,d.i===undefined?undefined:+d.i);if(editing)go();else{login();next=go}}else if('rm' in d)b.parentNode.remove();
- else({dx:()=>G.close(),vx:()=>$('vue').close(),vz:()=>vz(!$('pan').classList.contains('z')),mine:()=>{trace(lit?null:db.lignee);see()},papers,mod:()=>{next=null;editing?mode(false):login()},add:()=>form(null),files,pub:()=>{force=false;publish()},
+ else if(d.tr){G.close();trace(d.tr);see()}else if(d.ed)form(d.ed);else if(d.new)add(d.new,d.of);else if(d.read)read(d.read);else if(d.note){const go=()=>note(d.note,d.i===undefined?undefined:+d.i);if(editing)go();else{login();next=go}}else if('rm' in d)b.parentNode.remove();
+ else({dx:()=>G.close(),vx:()=>$('vue').close(),vz:()=>vz(!$('pan').classList.contains('z')),mine:()=>{trace(lit?null:db.lignee);see()},papers,mod:()=>{next=null;editing?mode(false):login()},add:()=>form(null),files,setup:()=>publish('setup'),pub:()=>{force=false;publish()},
   undo:()=>{db=hist.pop();save();if(!hist.length&&JSON.stringify(db)===JSON.stringify(pubd)){dirty=false;ls.del(KD);status()}},
-  'n-c':()=>fiche(N.k),'n-d':()=>{const {k,i}=N;change(()=>P(k).notes.splice(i,1));fiche(k)},'f-more':()=>$('f-f').insertAdjacentHTML('beforeend',factRow()),'f-c':()=>F.k?fiche(F.k):G.close(),'f-x':()=>{F.img=null;$('f-pv').innerHTML='';b.hidden=true},
+  'n-c':()=>{ls.del(KN);P(N.k).notes?.length?read(N.k):fiche(N.k)},'n-d':()=>{const {k,i}=N;ls.del(KN);change(()=>P(k).notes.splice(i,1));fiche(k)},'f-more':()=>$('f-f').insertAdjacentHTML('beforeend',factRow()),'f-c':()=>F.k?fiche(F.k):G.close(),'f-x':()=>{F.img=null;$('f-pv').innerHTML='';b.hidden=true},
   'f-del':()=>{const k=F.k;change(()=>{delete db.people[k];db.couples=db.couples.filter(c=>!c.includes(k));for(const x of all())P(x).par=P(x).par.filter(y=>y!==k)});G.close();status('Personne supprimée. « Annuler » la rétablit.')},
   ex:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='arbre-genealogique.json';a.click()},
   rs:()=>{db=clone(pubd);dirty=false;hist=[];ls.del(KD);G.close();draw();see();status()}})[b.id]?.()});
 G.addEventListener('cancel',e=>{if($('fm')||$('nf'))e.preventDefault()});
 
 (async()=>{try{pubd=valid(await(await fetch('data.json?'+Date.now(),{cache:'no-store'})).json())}catch{$('h').textContent="L'arbre n'a pas pu se charger. Rechargez la page.";return}
+ try{const q=await fetch('jeton.json?'+Date.now(),{cache:'no-store'});if(q.ok){const j=await q.json();if(j.s&&j.i&&j.c)vault=j}}catch{}
  db=clone(pubd);let conflict=false;
  try{const s=JSON.parse(ls.get(KD));if(s?.db){if(s.sent){if(pubd.rev<s.sent){db=valid(s.db);pubd=clone(db)}else ls.del(KD)}else{db=valid(s.db);dirty=true;conflict=s.base!==pubd.rev;if(conflict)pubd.rev=s.base}}}catch{}
  draw();const z=fitZ();z>=.45?see():center('jp' in db.people?'jp':all()[0],.5);
