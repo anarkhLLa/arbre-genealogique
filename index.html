@@ -43,6 +43,8 @@ input:not([type=checkbox],[type=file]),select{min-height:44px;padding:6px 10px;b
 #bar{display:flex;gap:10px;align-items:center;padding:8px 12px}#bar b{flex:1;line-height:1.2}
 #pan{flex:1;overflow:auto;display:flex}#pan img{margin:auto;max-width:100%;max-height:100%}#pan.z img{flex:none;align-self:flex-start;max-width:none;max-height:none;width:max(100%,1200px);height:auto;margin:0}
 #fm .row{align-items:center}
+.nt{background:#fff6e4;border-radius:4px;padding:12px 14px;margin:0 0 10px}.nt b{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600}.nt p{white-space:pre-line;overflow-wrap:anywhere;margin:4px 0}.nt small{font-size:15px;color:var(--soft)}.nt button{min-height:44px;font-weight:700;text-decoration:underline}
+textarea{display:block;width:100%;min-height:150px;margin-top:4px;padding:10px;border:1px solid #1d143388;border-radius:4px;background:#fff;color:var(--ink);font:16px/1.45 "PT Sans",Arial,sans-serif;resize:vertical}
 @media(max-width:600px){header{padding:10px 12px}header div{gap:6px}header .btn,#edit .btn{padding:4px 9px;font-size:15px}#edit{padding:8px 12px;gap:6px}#edit span{flex-basis:100%}}
 </style></head><body>
 <header><h1 id="h">La famille Vandenkoornhuyse</h1><div><button class="btn" id="mine" aria-pressed="false">Lignée d'Antoine</button><button class="btn" id="papers">Papiers</button><button class="btn" id="mod">Modifier</button></div></header>
@@ -124,7 +126,12 @@ const rel=(t,a)=>a.length?`<h3>${t}</h3><div class="row">${a.map(k=>`<button cla
 const fiche=k=>{const q=P(k),ds=q.docs.filter(d=>db.docs[d]);show(`<div class="top">${ph(k)}<h2>${esc(q.p)} <span>${esc(q.n)}</span></h2></div>`
  +(editing?`<div class="row"><button class="btn full" data-ed="${k}">Modifier la fiche</button>${[['child','+ Enfant'],['mate','+ Conjoint'],...(q.par.length<2?[['parent','+ Parent']]:[]),...(q.par.length?[['sib','+ Frère ou sœur']]:[])].map(([a,t])=>`<button class="btn" data-new="${a}" data-of="${k}">${t}</button>`).join('')}</div><br>`:'')
  +(q.f.length?`<dl>${q.f.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:'<p>Dates et lieux à compléter.</p>')
+ +`<h3>Anecdotes et notes</h3>${(q.notes||[]).map((n,i)=>`<div class="nt"><b>${esc(n.t)}</b><p>${esc(n.x)}</p>${n.s?`<small>Raconté par ${esc(n.s)}</small>`:''}${editing?`<div><button data-note="${k}" data-i="${i}">Modifier</button></div>`:''}</div>`).join('')}<button class="btn" data-note="${k}">+ Anecdote, info ou note</button>`
  +rel('Parents',q.par)+rel('En couple avec',mates(k))+rel('Enfants',kids(k))+rel('Frères et sœurs',sibs(k))+(ds.length?`<h3>Documents</h3><div class="ds">${ds.map(docB).join('')}</div>`:'')+`<p><button class="btn" data-tr="${k}">Montrer sa lignée</button></p>`)};
+let N=null,next=null;
+const note=(k,i)=>{const n=i===undefined?{t:'Anecdote',x:'',s:''}:P(k).notes[i];N={k,i};
+ show(`<h2>${i===undefined?'Ajouter sur la fiche de':'Modifier la note de'} ${esc(full(k))}</h2><form id="nf"><label>Type<select id="n-t">${['Anecdote','Info','Note'].map(t=>`<option${t===n.t?' selected':''}>${t}</option>`).join('')}</select></label><label>Texte<textarea id="n-x" required>${esc(n.x)}</textarea></label><label>Raconté par (facultatif)<input id="n-s" value="${esc(n.s)}" placeholder="Gilberte"></label><p class="note">La page est publique : évitez les détails privés sur les personnes vivantes.</p><p class="err" id="n-e" role="alert"></p><p class="row"><button class="btn full">Enregistrer</button><button type="button" class="btn" id="n-c">Fermer sans enregistrer</button>${i===undefined?'':'<button type="button" class="btn err" id="n-d">Supprimer</button>'}</p></form>`);$('n-x').focus()};
+const saveNote=()=>{const x=$('n-x').value.trim();if(!x)return $('n-e').textContent='Écrivez un texte.';const {k,i}=N,n={t:$('n-t').value,x,s:$('n-s').value.trim()};change(()=>{const a=P(k).notes??=[];i===undefined?a.push(n):a[i]=n});fiche(k)};
 const papers=()=>show(`<h2>Les papiers de famille</h2><p>Touchez un document pour l'agrandir.</p><div class="ds">${Object.keys(db.docs).map(docB).join('')}</div>`);
 const vz=z=>{$('pan').classList.toggle('z',z);$('vz').textContent=z?'Réduire':'Agrandir'};
 
@@ -184,24 +191,24 @@ const send=async()=>{const t=$('tk').value.trim(),go=$('go'),say=m=>{const e=$('
  }catch(e){say(e.s===401?'Jeton refusé ou expiré.':e.s===403||e.s===404?"Ce jeton n'a pas le droit d'écrire dans ce dépôt.":e.s===409||e.s===422?'La version a changé pendant l\'envoi. Réessayez.':'Publication impossible. Vérifiez la connexion et réessayez.')}
  finally{go.disabled=false;go.textContent='Publier'}};
 const files=()=>show(`<h2>Fichier de l'arbre</h2><p>Enregistrez une copie complète, ou ouvrez celle qu'on vous a envoyée.</p><p><button class="btn full" id="ex">Enregistrer une copie</button></p><label>Ouvrir une copie<input type="file" id="im" accept=".json,application/json"></label><p class="err" id="ie" role="alert"></p>${dirty?'<h3>Revenir à la version en ligne</h3><button class="btn" id="rs">Abandonner mes changements</button>':''}`);
-const valid=d=>{if(!d?.people||!Array.isArray(d.couples)||!d.docs)throw 0;const ok=/^\w+$/;for(const k in d.people){const q=d.people[k];if(!ok.test(k)||typeof q.p!=='string'||typeof q.n!=='string'||!Array.isArray(q.f)||!Array.isArray(q.docs)||!Array.isArray(q.par)||q.par.some(x=>!Object.hasOwn(d.people,x)))throw 0}if(d.couples.some(c=>c.length!==2||c.some(x=>!Object.hasOwn(d.people,x))))throw 0;return d};
+const valid=d=>{if(!d?.people||!Array.isArray(d.couples)||!d.docs)throw 0;const ok=/^\w+$/;for(const k in d.people){const q=d.people[k];if(!ok.test(k)||typeof q.p!=='string'||typeof q.n!=='string'||!Array.isArray(q.f)||!Array.isArray(q.docs)||!Array.isArray(q.par)||q.par.some(x=>!Object.hasOwn(d.people,x))||(q.notes!==undefined&&!Array.isArray(q.notes)))throw 0}if(d.couples.some(c=>c.length!==2||c.some(x=>!Object.hasOwn(d.people,x))))throw 0;return d};
 
 document.addEventListener('submit',async e=>{e.preventDefault();const i=e.target.id;
- if(i==='fm')submit();else if(i==='pf')send();
- else if(i==='lg'){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value.trim())))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===HASH){G.close();mode(true)}else{$('pe').textContent='Mot de passe incorrect.';$('pw').select()}}});
+ if(i==='fm')submit();else if(i==='nf')saveNote();else if(i==='pf')send();
+ else if(i==='lg'){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value.trim())))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===HASH){G.close();mode(true);const f=next;next=null;f?.()}else{$('pe').textContent='Mot de passe incorrect.';$('pw').select()}}});
 document.addEventListener('change',async e=>{const i=e.target.id,f=e.target.files?.[0];if(!f)return;
  if(i==='f-i'||i==='f-d'){const my=F;my.busy=true;try{const d=await shrink(f,i==='f-i'?500:1500);if(i==='f-i'){my.img=d;$('f-pv').innerHTML=`<img src="${d}" alt="Nouvelle photo" height="90">`;$('f-x').hidden=false}else my.ndoc=d}catch{$('f-e').textContent="Cette image ne peut pas être lue. Essayez en JPEG ou PNG."}my.busy=false}
  if(i==='im')try{const d=valid(JSON.parse(await f.text()));change(()=>{db={...d,rev:db.rev}});G.close();see()}catch{$('ie').textContent="Ce fichier n'est pas une copie de l'arbre."}});
-document.addEventListener('click',e=>{if(e.target===G&&!$('fm'))return G.close();if(e.target.id==='vi')return vz(!$('pan').classList.contains('z'));const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{if(e.target===G&&!$('fm')&&!$('nf'))return G.close();if(e.target.id==='vi')return vz(!$('pan').classList.contains('z'));const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go){fiche(d.go);center(d.go)}else if(d.d){$('vi').src=src(db.docs[d.d].img);$('vi').alt=db.docs[d.d].t;$('vt').textContent=db.docs[d.d].t;vz(false);$('vue').showModal()}
- else if(d.tr){G.close();trace(d.tr);see()}else if(d.ed)form(d.ed);else if(d.new)add(d.new,d.of);else if('rm' in d)b.parentNode.remove();
- else({dx:()=>G.close(),vx:()=>$('vue').close(),vz:()=>vz(!$('pan').classList.contains('z')),mine:()=>{trace(lit?null:db.lignee);see()},papers,mod:()=>editing?mode(false):login(),add:()=>form(null),files,pub:()=>{force=false;publish()},
+ else if(d.tr){G.close();trace(d.tr);see()}else if(d.ed)form(d.ed);else if(d.new)add(d.new,d.of);else if(d.note){const go=()=>note(d.note,d.i===undefined?undefined:+d.i);if(editing)go();else{login();next=go}}else if('rm' in d)b.parentNode.remove();
+ else({dx:()=>G.close(),vx:()=>$('vue').close(),vz:()=>vz(!$('pan').classList.contains('z')),mine:()=>{trace(lit?null:db.lignee);see()},papers,mod:()=>{next=null;editing?mode(false):login()},add:()=>form(null),files,pub:()=>{force=false;publish()},
   undo:()=>{db=hist.pop();save();if(!hist.length&&JSON.stringify(db)===JSON.stringify(pubd)){dirty=false;ls.del(KD);status()}},
-  'f-more':()=>$('f-f').insertAdjacentHTML('beforeend',factRow()),'f-c':()=>F.k?fiche(F.k):G.close(),'f-x':()=>{F.img=null;$('f-pv').innerHTML='';b.hidden=true},
+  'n-c':()=>fiche(N.k),'n-d':()=>{const {k,i}=N;change(()=>P(k).notes.splice(i,1));fiche(k)},'f-more':()=>$('f-f').insertAdjacentHTML('beforeend',factRow()),'f-c':()=>F.k?fiche(F.k):G.close(),'f-x':()=>{F.img=null;$('f-pv').innerHTML='';b.hidden=true},
   'f-del':()=>{const k=F.k;change(()=>{delete db.people[k];db.couples=db.couples.filter(c=>!c.includes(k));for(const x of all())P(x).par=P(x).par.filter(y=>y!==k)});G.close();status('Personne supprimée. « Annuler » la rétablit.')},
   ex:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='arbre-genealogique.json';a.click()},
   rs:()=>{db=clone(pubd);dirty=false;hist=[];ls.del(KD);G.close();draw();see();status()}})[b.id]?.()});
-G.addEventListener('cancel',e=>{if($('fm'))e.preventDefault()});
+G.addEventListener('cancel',e=>{if($('fm')||$('nf'))e.preventDefault()});
 
 (async()=>{try{pubd=valid(await(await fetch('data.json?'+Date.now(),{cache:'no-store'})).json())}catch{$('h').textContent="L'arbre n'a pas pu se charger. Rechargez la page.";return}
  db=clone(pubd);let conflict=false;
