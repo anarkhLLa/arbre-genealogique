@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Famille Vandenkoornhuyse</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:wght@400;700&display=swap">
+<style>
+:root{--bg:#37287a;--deep:#281c5e;--paper:#e3c79b;--edge:#c9a876;--ink:#1d1433;--soft:#4b3a55;--line:#b9abea;--hot:#ff8f7d}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1340;--deep:#120c2e;--paper:#cfae7c;--edge:#b08f5e}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 "PT Sans",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select{font:inherit}button{color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+.btn{min-height:44px;padding:6px 14px;border-radius:4px;border:2px solid currentColor;font-weight:700}
+.full{background:#37287a;color:#fff;border-color:#37287a}.btn:disabled{opacity:.4;cursor:default}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px;background:var(--deep)}
+header h1{font-size:clamp(22px,3.4vw,34px);flex:1 1 260px}header div{display:flex;flex-wrap:wrap;gap:8px}
+#edit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;background:var(--hot);color:var(--ink)}#edit span{flex:1 1 220px;font-weight:700}
+#stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#stage.drag{cursor:grabbing}
+#map{position:absolute;left:0;top:0;transform-origin:0 0}
+#map svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#map path{fill:none;stroke:var(--line);stroke-width:2.5}
+.p{position:absolute;width:150px;height:196px;padding:12px 4px;background:var(--paper);color:var(--ink);border-radius:4px;box-shadow:inset 0 0 0 1px var(--edge),0 4px 0 var(--deep);font-family:"PT Sans Narrow","Arial Narrow",sans-serif;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.p b{font-size:19px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p span,.p i{font-size:15px;font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p i{color:var(--soft)}
+.ph{flex:none;width:92px;height:112px;margin-bottom:8px;background:#fff;padding:4px;box-shadow:0 1px 3px #0006}.ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ph.no{display:grid;place-items:center;background:var(--edge);font:600 26px Oswald,sans-serif;box-shadow:none}
+.dim{opacity:.22}
+#zb{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;background:#fff;color:var(--ink);border-radius:6px;box-shadow:0 2px 12px #0008}
+#zb button{min-width:52px;height:48px;padding:0 14px;font-weight:700;white-space:nowrap}#zb button+button{border-left:1px solid #1d143333}#zo,#zi{font-size:26px}
+dialog{border:0;padding:0;color:var(--ink);background:var(--paper);border-radius:6px;width:min(680px,calc(100% - 16px));max-width:none;max-height:90dvh;overflow:auto}dialog::backdrop{background:#0d0824d9}
+.fi{padding:20px}.fi p{margin:8px 0}.x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:30px;line-height:1}
+.top{display:flex;gap:16px;align-items:flex-end;margin-bottom:14px;padding-right:32px}.top .ph{width:112px;height:138px;margin:0;font-size:36px}.top h2{font-size:clamp(23px,6vw,34px)}.top h2 span{display:block}
+dl{margin:0 0 14px}dl div{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:7px 0;border-top:1px solid #1d143333}dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+h3{font-size:19px;margin:18px 0 8px!important}.row{display:flex;flex-wrap:wrap;gap:8px}
+.ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.doc{text-align:left}.doc img{width:100%;height:120px;object-fit:cover;border-radius:3px;background:#fff;display:block}.doc b{display:block;margin-top:6px;line-height:1.25}.doc span{font-size:14px}
+label{display:block;margin:10px 0 0;font-weight:700}label input,label select{display:block;width:100%;margin-top:4px}
+input:not([type=checkbox],[type=file]),select{min-height:44px;padding:6px 10px;border:1px solid #1d143388;border-radius:4px;background:#fff;color:var(--ink);font-size:16px;width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}.fact{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,4fr) 44px;gap:6px;margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;min-height:36px;margin:0}.chk input{width:20px;height:20px;margin:0;flex:none}
+.err{color:#8c1515;font-weight:700}.note{color:var(--soft);font-size:15px}
+#vue{width:100vw;height:100dvh;max-height:none;border-radius:0;background:#0d0824;color:#fff}#vue[open]{display:flex;flex-direction:column}
+#bar{display:flex;gap:10px;align-items:center;padding:8px 12px}#bar b{flex:1;line-height:1.2}
+#pan{flex:1;overflow:auto;display:flex}#pan img{margin:auto;max-width:100%;max-height:100%}#pan.z img{flex:none;align-self:flex-start;max-width:none;max-height:none;width:max(100%,1200px);height:auto;margin:0}
+#fm .row{align-items:center}
+@media(max-width:600px){header{padding:10px 12px}header div{gap:6px}header .btn,#edit .btn{padding:4px 9px;font-size:15px}#edit{padding:8px 12px;gap:6px}#edit span{flex-basis:100%}}
+</style></head><body>
+<header><h1 id="h">La famille Vandenkoornhuyse</h1><div><button class="btn" id="mine" aria-pressed="false">Lignée d'Antoine</button><button class="btn" id="papers">Papiers</button><button class="btn" id="mod">Modifier</button></div></header>
+<div id="edit" hidden><span id="st" role="status"></span><button class="btn" id="add">+ Personne</button><button class="btn" id="undo">Annuler</button><button class="btn" id="files">Fichier</button><button class="btn full" id="pub">Publier</button></div>
+<div id="stage"><div id="map"></div><div id="zb" role="group" aria-label="Zoom"><button id="zo" aria-label="Dézoomer">−</button><button id="zi" aria-label="Zoomer">+</button><button id="za">Tout voir</button></div></div>
+<dialog id="dlg" aria-label="Fiche"><button class="x" id="dx" aria-label="Fermer">×</button><div class="fi" id="fi"></div></dialog>
+<dialog id="vue" aria-labelledby="vt"><div id="bar"><b id="vt"></b><button class="btn" id="vz">Agrandir</button><button class="btn" id="vx">Fermer</button></div><div id="pan"><img id="vi" alt=""></div></dialog>
+<script>{
+const HASH='e82979e30fe98ba4ba627313555175b5c45119e607b9a5b9cdf4079c91f9ce98',KD='arbre-brouillon',KT='arbre-jeton';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),clone=o=>JSON.parse(JSON.stringify(o));
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const src=u=>/^(photos\/[\w.-]+|data:image\/(jpeg|png|webp);base64,[\w+\/=]+)$/.test(u||'')?u:'';
+let db,pubd,dirty=false,editing=false,hist=[],lit=null,pos={};
+const P=k=>db.people[k],full=k=>(P(k).p+' '+P(k).n).trim(),all=()=>Object.keys(db.people);
+const kids=k=>{const a=all().filter(x=>P(x).par.includes(k)),yr=x=>+(/\d{4}/.exec(P(x).y)||[0])[0];return a.every(yr)?a.sort((x,y)=>yr(x)-yr(y)):a};
+const mates=k=>db.couples.filter(c=>c.includes(k)).map(c=>c.find(x=>x!==k));
+const sibs=k=>[...new Set(P(k).par.flatMap(kids))].filter(x=>x!==k);
+const ph=k=>src(P(k).img)?`<div class="ph"><img src="${src(P(k).img)}" alt="Portrait de ${esc(full(k))}"></div>`:`<div class="ph no" aria-hidden="true">${esc((P(k).p[0]||'?')+(P(k).n.replace(/^née? /,'')[0]||''))}</div>`;
+
+// Mise en place automatique : un groupe = une personne et ses conjoints
+const W=150,H=196,GAP=26,VG=84;
+const layout=()=>{
+ const uo={},U=[];
+ for(const k of all())if(!uo[k]){const u=[];const q=[k];uo[k]=u;while(q.length){const x=q.shift();u.push(x);for(const m of mates(x))if(!uo[m]){uo[m]=u;q.push(m)}}
+  if(u.length>2){const c=u.reduce((a,b)=>mates(b).length>mates(a).length?b:a);const o=u.filter(x=>x!==c);u.splice(0,u.length,o[0],c,...o.slice(1))}U.push(u)}
+ const gen=new Map,pu=k=>P(k).par.map(x=>uo[x]),kd=u=>[...new Set(u.flatMap(kids).map(k=>uo[k]))].filter(x=>x!==u);
+ for(const s of U)if(!gen.has(s)){const c=[s];gen.set(s,0);for(const u of c)for(const [l,d] of[[u.flatMap(pu),-1],[kd(u),1]])for(const x of l)if(!gen.has(x)){gen.set(x,gen.get(u)+d);c.push(x)}const m=Math.min(...c.map(u=>gen.get(u)));c.forEach(u=>gen.set(u,gen.get(u)-m))}
+ for(let i=0;i<U.length;i++){let ch=false;for(const u of U)for(const k of u)for(const q of pu(k))if(q!==u&&gen.get(u)<=gen.get(q)){gen.set(u,gen.get(q)+1);ch=true}if(!ch)break}
+ const rows=[],seen=new Set(),push=u=>(rows[gen.get(u)]??=[]).push(u);
+ const down=u=>kd(u).forEach(place);
+ const head=u=>{if(seen.has(u))return;seen.add(u);const a=pu(u[0]),b=u.slice(1).flatMap(pu);a.forEach(place);b.forEach(head);push(u);b.forEach(down)};
+ function place(u){if(seen.has(u))return;head(u);down(u)}
+ [...U].sort((a,b)=>gen.get(a)-gen.get(b)).forEach(u=>{if(u.length>1||kd(u).length||u.some(k=>pu(k).length))place(u)});U.forEach(place);
+ const R=rows.filter(Boolean),X=new Map(),w=u=>u.length*W;
+ for(const r of R){let x=0;for(const u of r){X.set(u,x);x+=w(u)+GAP}}
+ const mid=k=>X.get(uo[k])+uo[k].indexOf(k)*W+W/2,anchor=par=>par.reduce((s,k)=>s+mid(k),0)/par.length;
+ const fit=(r,want)=>{const off=[];let o=0;for(const u of r){off.push(o);o+=w(u)+GAP}const B=[];
+  r.forEach((u,i)=>{let b={s:want(u)-off[i],n:1,i:[i]};while(B.length&&B.at(-1).s/B.at(-1).n>b.s/b.n){const c=B.pop();b={s:b.s+c.s,n:b.n+c.n,i:[...c.i,...b.i]}}B.push(b)});
+  for(const b of B)for(const i of b.i)X.set(r[i],b.s/b.n+off[i])};
+ const wd=u=>{const a=u.flatMap((k,i)=>P(k).par.length?[anchor(P(k).par)-i*W-W/2]:[]);return a.length?a.reduce((s,x)=>s+x)/a.length:X.get(u)};
+ const wu=u=>{const c=u.flatMap(kids).filter((k,i,a)=>a.indexOf(k)===i);if(!c.length)return X.get(u);const d=c.reduce((s,k)=>s+mid(k)-(anchor(P(k).par)-X.get(u)),0)/c.length;return d};
+ for(let t=0;t<40;t++){for(let i=R.length-2;i>=0;i--)fit(R[i],wu);for(let i=1;i<R.length;i++)fit(R[i],t<39?wd:u=>(wd(u)+X.get(u))/2)}
+ for(let i=R.length-2;i>=0;i--)fit(R[i],wu);
+ const mn=Math.min(...X.values());pos={};let mw=0;
+ R.forEach((r,g)=>r.forEach(u=>u.forEach((k,i)=>{const x=X.get(u)-mn+i*W;pos[k]={x,y:g*(H+VG),g};mw=Math.max(mw,x+W)})));
+ const fam={};for(const k of all())if(P(k).par.length)(fam[[...P(k).par].sort().join('|')]??=[]).push(k);
+ const F=Object.values(fam).map(c=>{const par=P(c[0]).par,ax=par.reduce((s,k)=>s+pos[k].x+W/2,0)/par.length,xs=c.map(k=>pos[k].x+W/2);return{c,par,ax,g:Math.max(...par.map(k=>pos[k].g)),a:Math.min(ax,...xs),b:Math.max(ax,...xs)}}).sort((p,q)=>p.a-q.a),lanes={};
+ for(const f of F){const L=lanes[f.g]??=[];let i=L.findIndex(e=>e<f.a-8);if(i<0||Math.abs(f.a-f.b)<1)i=i<0&&f.a!==f.b?L.length:0;L[i]=Math.max(L[i]??-1,f.b);f.l=i}
+ return{F,w:mw,h:R.length*(H+VG)-VG}};
+let box={w:1,h:1};
+const draw=()=>{const o=box=layout();$('h').textContent=db.titre;
+ const ln=(f,k,c)=>{const y=f.g*(H+VG)+H+4,m=y+20+f.l*14;return`<path d="M${f.ax} ${y-4}V${m}H${pos[k].x+W/2}V${pos[k].y}" style="${c}"/>`};
+ const on=(f,k)=>!lit||(lit.has(k)&&f.par.some(x=>lit.has(x)));
+ let a='',b='';for(const f of o.F)for(const k of f.c)if(lit&&on(f,k))b+=ln(f,k,'stroke:var(--hot);stroke-width:5');else a+=ln(f,k,lit?'opacity:.2':'');
+ $('map').innerHTML=`<svg width="${o.w}" height="${o.h}" aria-hidden="true">${a+b}</svg>`+all().sort((p,q)=>pos[p].y-pos[q].y||pos[p].x-pos[q].x).map(k=>`<button class="p${lit&&!lit.has(k)?' dim':''}" data-k="${k}" style="left:${pos[k].x}px;top:${pos[k].y}px">${ph(k)}<b>${esc(P(k).p)}</b><span>${esc(P(k).n)}</span><i>${esc(P(k).y)}</i></button>`).join('')};
+const trace=k=>{lit=null;if(k){lit=new Set([k]);const up=x=>P(x).par.forEach(q=>{if(!lit.has(q)){lit.add(q);up(q)}}),dn=x=>kids(x).forEach(q=>{if(!lit.has(q)){lit.add(q);dn(q)}});up(k);dn(k)}$('mine').setAttribute('aria-pressed',!!k);$('mine').textContent=k?'Toute la famille':"Lignée d'Antoine";draw()};
+
+// Déplacement et zoom
+let v={x:0,y:0,z:1};const S=$('stage'),app=()=>$('map').style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z})`;
+const fitZ=()=>Math.min((S.clientWidth-32)/box.w,(S.clientHeight-100)/box.h,1.2);
+const zoomAt=(n,x=S.clientWidth/2,y=S.clientHeight/2)=>{n=Math.min(3,Math.max(Math.min(.15,fitZ()),n));v.x=x-(x-v.x)*n/v.z;v.y=y-(y-v.y)*n/v.z;v.z=n;app()};
+const see=()=>{v.z=fitZ();v.x=(S.clientWidth-box.w*v.z)/2;v.y=Math.max(16,(S.clientHeight-70-box.h*v.z)/2);app()};
+const center=(k,z=v.z)=>{v.z=z;v.x=S.clientWidth/2-(pos[k].x+W/2)*z;v.y=S.clientHeight/2-(pos[k].y+H/2)*z;app()};
+$('zo').onclick=()=>zoomAt(v.z/1.3);$('zi').onclick=()=>zoomAt(v.z*1.3);$('za').onclick=see;
+S.addEventListener('wheel',e=>{e.preventDefault();const r=S.getBoundingClientRect();zoomAt(v.z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/(e.ctrlKey?100:300)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pt=new Map();let moved=0;
+S.addEventListener('pointerdown',e=>{if(e.target.closest('#zb'))return;if(!pt.size)moved=0;pt.set(e.pointerId,[e.clientX,e.clientY])});
+addEventListener('pointermove',e=>{const a=pt.get(e.pointerId);if(!a)return;const b=[e.clientX,e.clientY],r=S.getBoundingClientRect();
+ if(pt.size===1){moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(moved>6){S.classList.add('drag');v.x+=b[0]-a[0];v.y+=b[1]-a[1];app()}}
+ else{moved=99;const o=[...pt].find(([i])=>i!==e.pointerId)[1],d=q=>Math.hypot(q[0]-o[0],q[1]-o[1]);v.x+=(b[0]-a[0])/2;v.y+=(b[1]-a[1])/2;zoomAt(v.z*d(b)/Math.max(1,d(a)),(b[0]+o[0])/2-r.left,(b[1]+o[1])/2-r.top)}
+ pt.set(e.pointerId,b)});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{pt.delete(e.pointerId);if(!pt.size)S.classList.remove('drag')});
+$('map').addEventListener('click',e=>{const b=e.target.closest('.p');if(b&&moved<=6)fiche(b.dataset.k);moved=0});
+$('map').addEventListener('focusin',e=>{const b=e.target.closest('.p');if(b?.matches(':focus-visible'))center(b.dataset.k);S.scrollTo(0,0)});
+
+// Fiches
+const G=$('dlg'),show=h=>{$('fi').innerHTML=h;if(!G.open)G.showModal();G.scrollTop=0},docB=d=>`<button class="doc" data-d="${esc(d)}"><img src="${src(db.docs[d].img)}" alt=""><b>${esc(db.docs[d].t)}</b><span>${esc(db.docs[d].s)}</span></button>`;
+const rel=(t,a)=>a.length?`<h3>${t}</h3><div class="row">${a.map(k=>`<button class="btn full" data-go="${k}">${esc(full(k))}</button>`).join('')}</div>`:'';
+const fiche=k=>{const q=P(k),ds=q.docs.filter(d=>db.docs[d]);show(`<div class="top">${ph(k)}<h2>${esc(q.p)} <span>${esc(q.n)}</span></h2></div>`
+ +(editing?`<div class="row"><button class="btn full" data-ed="${k}">Modifier la fiche</button>${[['child','+ Enfant'],['mate','+ Conjoint'],...(q.par.length<2?[['parent','+ Parent']]:[]),...(q.par.length?[['sib','+ Frère ou sœur']]:[])].map(([a,t])=>`<button class="btn" data-new="${a}" data-of="${k}">${t}</button>`).join('')}</div><br>`:'')
+ +(q.f.length?`<dl>${q.f.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:'<p>Dates et lieux à compléter.</p>')
+ +rel('Parents',q.par)+rel('En couple avec',mates(k))+rel('Enfants',kids(k))+rel('Frères et sœurs',sibs(k))+(ds.length?`<h3>Documents</h3><div class="ds">${ds.map(docB).join('')}</div>`:'')+`<p><button class="btn" data-tr="${k}">Montrer sa lignée</button></p>`)};
+const papers=()=>show(`<h2>Les papiers de famille</h2><p>Touchez un document pour l'agrandir.</p><div class="ds">${Object.keys(db.docs).map(docB).join('')}</div>`);
+const vz=z=>{$('pan').classList.toggle('z',z);$('vz').textContent=z?'Réduire':'Agrandir'};
+
+// Modifications
+const status=t=>{$('st').textContent=t||(dirty?'Modifications enregistrées sur cet appareil, pas encore publiées':'Touchez une personne pour la modifier');$('undo').disabled=!hist.length;$('pub').disabled=!dirty};
+const save=()=>{dirty=true;const ok=ls.set(KD,JSON.stringify({base:pubd.rev,db}));draw();status(ok?'':"Mémoire de l'appareil pleine : publiez maintenant pour ne rien perdre")};
+const change=fn=>{hist.push(clone(db));if(hist.length>30)hist.shift();fn();lit=null;save()};
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const couple=(a,b)=>{if(a&&b&&a!==b&&!db.couples.some(c=>c.includes(a)&&c.includes(b)))db.couples.push([a,b])};
+const anc=(k,s=new Set)=>{P(k).par.forEach(x=>{if(!s.has(x)){s.add(x);anc(x,s)}});return s};
+const shrink=(f,m)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=()=>no(Error('image'));i.src=u});
+const factRow=(a='',b='')=>`<div class="fact"><input aria-label="Rubrique" placeholder="Naissance" value="${esc(a)}"><input aria-label="Information" placeholder="12 mai 1875 à Pitgam" value="${esc(b)}"><button type="button" data-rm aria-label="Retirer la ligne">×</button></div>`;
+let F=null;
+const form=(k,o={})=>{const n=!k,q=n?{p:'',n:'',y:'',par:o.par||[],docs:[],f:[]}:P(k),bad=n?new Set:new Set([k,...all().filter(x=>anc(x).has(k))]);
+ F={k,img:q.img,ndoc:null,mate:o.mate,child:o.child};
+ const opt=s=>'<option value="">Non renseigné</option>'+all().filter(x=>!bad.has(x)).sort((a,b)=>full(a).localeCompare(full(b),'fr')).map(x=>`<option value="${x}"${x===s?' selected':''}>${esc(full(x)+(P(x).y?', '+P(x).y:''))}</option>`).join('');
+ const mopt=all().filter(x=>x!==k&&!mates(k||'').includes(x));
+ show(`<h2>${esc(o.t||(n?'Nouvelle personne':'Modifier '+full(k)))}</h2><form id="fm"><div class="two"><label>Prénom<input id="f-p" required value="${esc(q.p)}"></label><label>Nom<input id="f-n" value="${esc(q.n)}" placeholder="née Robbe"></label></div>
+ <label>Années affichées sur l'arbre<input id="f-y" value="${esc(q.y)}" placeholder="1876 – 1963"></label><p class="note">La page est publique. Pour les personnes vivantes, l'année suffit.</p>
+ <label>Photo<input type="file" id="f-i" accept="image/*"></label><p class="row"><span id="f-pv">${q.img?`<img src="${src(q.img)}" alt="Photo actuelle" height="90">`:''}</span><button type="button" class="btn" id="f-x"${q.img?'':' hidden'}>Retirer la photo</button></p>
+ <div class="two"><label>Parent 1<select id="f-a">${opt(q.par[0])}</select></label><label>Parent 2<select id="f-b">${opt(q.par[1])}</select></label></div>
+ ${n?'':`<label>Ajouter un conjoint déjà dans l'arbre<select id="f-m"><option value="">Aucun</option>${mopt.map(x=>`<option value="${x}">${esc(full(x))}</option>`).join('')}</select></label>${mates(k).map(m=>`<label class="chk"><input type="checkbox" checked data-mate="${m}">En couple avec ${esc(full(m))}</label>`).join('')}`}
+ <h3>Informations</h3><div id="f-f">${(q.f.length?q.f:[['','']]).map(f=>factRow(...f)).join('')}</div><button type="button" class="btn" id="f-more">+ Ligne</button>
+ <h3>Documents</h3>${Object.keys(db.docs).map(d=>`<label class="chk"><input type="checkbox" data-doc="${esc(d)}"${q.docs.includes(d)?' checked':''}>${esc(db.docs[d].t)}</label>`).join('')}
+ <div class="two"><label>Ajouter un document<input type="file" id="f-d" accept="image/*"></label><label>Titre du document<input id="f-dt" placeholder="Livret de famille"></label></div>
+ <p class="err" id="f-e" role="alert"></p><p class="row"><button class="btn full">Enregistrer</button><button type="button" class="btn" id="f-c">Fermer sans enregistrer</button>${n?'':`<button type="button" class="btn err" id="f-del">Supprimer</button>`}</p></form>`)};
+const submit=()=>{const a=$('f-a').value,b=$('f-b').value,err=t=>$('f-e').textContent=t;
+ if(!$('f-p').value.trim())return err('Indiquez un prénom.');if(a&&a===b)return err('Les deux parents sont la même personne.');if(F.busy)return err("La photo se prépare, réessayez dans un instant.");
+ const k=F.k||uid();
+ change(()=>{const old=db.people[k]||{};const q=db.people[k]={...old,p:$('f-p').value.trim(),n:$('f-n').value.trim(),y:$('f-y').value.trim(),par:[a,b].filter(Boolean),f:[...document.querySelectorAll('.fact')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(r=>r[1]),docs:[...document.querySelectorAll('[data-doc]:checked')].map(i=>i.dataset.doc)};
+  if(F.img)q.img=F.img;else delete q.img;
+  if(F.ndoc){const d=uid();db.docs[d]={t:$('f-dt').value.trim()||'Document',s:full(k),img:F.ndoc};q.docs.push(d)}
+  if(a&&b)couple(a,b);
+  for(const c of document.querySelectorAll('[data-mate]:not(:checked)'))db.couples=db.couples.filter(x=>!(x.includes(k)&&x.includes(c.dataset.mate)));
+  couple(k,$('f-m')?.value);if(F.mate)couple(F.mate,k);
+  if(F.child){const c=P(F.child);if(c.par.length<2)c.par.push(k);if(c.par.length===2)couple(...c.par)}});
+ fiche(k);center(k)};
+const add=(t,k)=>{if(t==='child'){const m=mates(k);form(null,{t:'Enfant de '+full(k),par:m.length===1?[k,m[0]]:[k]})}else if(t==='mate')form(null,{t:'Conjoint de '+full(k),mate:k});else if(t==='parent')form(null,{t:'Parent de '+full(k),child:k});else form(null,{t:'Frère ou sœur de '+full(k),par:[...P(k).par]})};
+const login=()=>{show(`<h2>Modifier l'arbre</h2><form id="lg"><label>Mot de passe<input id="pw" type="password" autocomplete="off" required></label><p class="err" id="pe" role="alert"></p><button class="btn full">Entrer</button></form>`);$('pw').focus()};
+const mode=on=>{editing=on;$('edit').hidden=!on;$('mod').textContent=on?'Terminer':'Modifier';status()};
+
+// Publication sur GitHub
+const own=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||'',api=`https://api.github.com/repos/${own}/${repo}/contents/`;
+const b64=s=>{const u=new TextEncoder().encode(s);let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(r)};
+const call=async(p,t,o={})=>{const r=await fetch(api+p,{cache:'no-store',...o,headers:{Authorization:'Bearer '+t,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});if(!r.ok){const e=Error(r.status);e.s=r.status;throw e}return r.json()};
+const publish=()=>show(`<h2>Publier pour toute la famille</h2><p>Vos changements seront visibles par toutes les personnes qui ouvrent la page.</p><form id="pf"><label>Jeton GitHub<input id="tk" type="password" autocomplete="off" required value="${esc(ls.get(KT)||'')}"></label><label class="chk"><input type="checkbox" id="kp"${ls.get(KT)?' checked':''}>Garder le jeton sur cet appareil</label>
+ <p class="note">À créer une seule fois sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub</a> : « Only select repositories » avec ${esc(repo||'ce dépôt')}, puis permission « Contents » en « Read and write ». Ne le donnez à personne.</p><p class="err" id="ee" role="alert"></p><button class="btn full" id="go">Publier</button></form><p class="note">Sans jeton : bouton « Fichier », enregistrez vos changements et envoyez-les à Antoine.</p>`);
+let force=false;
+const send=async()=>{const t=$('tk').value.trim(),go=$('go'),say=m=>{const e=$('ee');if(e)e.textContent=m};go.disabled=true;say('');go.textContent='Publication…';
+ try{const [m,cur]=[await call('data.json',t),await call('data.json',t,{raw:1})];
+  if(cur.rev!==pubd.rev&&!force){force=true;say("Quelqu'un a publié entre-temps. Rechargez la page pour voir sa version, ou touchez Publier à nouveau pour la remplacer par la vôtre.");return}
+  const out=clone(db);for(const o of[...Object.values(out.people),...Object.values(out.docs)])if(/^data:/.test(o.img||'')){const f=`photos/${uid()}.jpg`;await call(f,t,{method:'PUT',body:JSON.stringify({message:'Ajout d’une photo',content:o.img.split(',')[1]})});o.img=f}
+  out.rev=Date.now();await call('data.json',t,{method:'PUT',body:JSON.stringify({message:"Mise à jour de l'arbre",content:b64(JSON.stringify(out,null,1)),sha:m.sha})});
+  $('kp').checked?ls.set(KT,t):ls.del(KT);force=false;
+  // La version locale reste affichée jusqu'à la mise en ligne
+  ls.set(KD,JSON.stringify({sent:out.rev,db:{...clone(db),rev:out.rev}}));db.rev=out.rev;pubd=clone(db);dirty=false;hist=[];status('Publié');show('<h2>C\'est publié</h2><p>La famille verra les changements dans une à deux minutes.</p>')
+ }catch(e){say(e.s===401?'Jeton refusé ou expiré.':e.s===403||e.s===404?"Ce jeton n'a pas le droit d'écrire dans ce dépôt.":e.s===409||e.s===422?'La version a changé pendant l\'envoi. Réessayez.':'Publication impossible. Vérifiez la connexion et réessayez.')}
+ finally{go.disabled=false;go.textContent='Publier'}};
+const files=()=>show(`<h2>Fichier de l'arbre</h2><p>Enregistrez une copie complète, ou ouvrez celle qu'on vous a envoyée.</p><p><button class="btn full" id="ex">Enregistrer une copie</button></p><label>Ouvrir une copie<input type="file" id="im" accept=".json,application/json"></label><p class="err" id="ie" role="alert"></p>${dirty?'<h3>Revenir à la version en ligne</h3><button class="btn" id="rs">Abandonner mes changements</button>':''}`);
+const valid=d=>{if(!d?.people||!Array.isArray(d.couples)||!d.docs)throw 0;const ok=/^\w+$/;for(const k in d.people){const q=d.people[k];if(!ok.test(k)||typeof q.p!=='string'||typeof q.n!=='string'||!Array.isArray(q.f)||!Array.isArray(q.docs)||!Array.isArray(q.par)||q.par.some(x=>!Object.hasOwn(d.people,x)))throw 0}if(d.couples.some(c=>c.length!==2||c.some(x=>!Object.hasOwn(d.people,x))))throw 0;return d};
+
+document.addEventListener('submit',async e=>{e.preventDefault();const i=e.target.id;
+ if(i==='fm')submit();else if(i==='pf')send();
+ else if(i==='lg'){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value.trim())))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h===HASH){G.close();mode(true)}else{$('pe').textContent='Mot de passe incorrect.';$('pw').select()}}});
+document.addEventListener('change',async e=>{const i=e.target.id,f=e.target.files?.[0];if(!f)return;
+ if(i==='f-i'||i==='f-d'){const my=F;my.busy=true;try{const d=await shrink(f,i==='f-i'?500:1500);if(i==='f-i'){my.img=d;$('f-pv').innerHTML=`<img src="${d}" alt="Nouvelle photo" height="90">`;$('f-x').hidden=false}else my.ndoc=d}catch{$('f-e').textContent="Cette image ne peut pas être lue. Essayez en JPEG ou PNG."}my.busy=false}
+ if(i==='im')try{const d=valid(JSON.parse(await f.text()));change(()=>{db={...d,rev:db.rev}});G.close();see()}catch{$('ie').textContent="Ce fichier n'est pas une copie de l'arbre."}});
+document.addEventListener('click',e=>{if(e.target===G&&!$('fm'))return G.close();if(e.target.id==='vi')return vz(!$('pan').classList.contains('z'));const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){fiche(d.go);center(d.go)}else if(d.d){$('vi').src=src(db.docs[d.d].img);$('vi').alt=db.docs[d.d].t;$('vt').textContent=db.docs[d.d].t;vz(false);$('vue').showModal()}
+ else if(d.tr){G.close();trace(d.tr);see()}else if(d.ed)form(d.ed);else if(d.new)add(d.new,d.of);else if('rm' in d)b.parentNode.remove();
+ else({dx:()=>G.close(),vx:()=>$('vue').close(),vz:()=>vz(!$('pan').classList.contains('z')),mine:()=>{trace(lit?null:db.lignee);see()},papers,mod:()=>editing?mode(false):login(),add:()=>form(null),files,pub:()=>{force=false;publish()},
+  undo:()=>{db=hist.pop();save();if(!hist.length&&JSON.stringify(db)===JSON.stringify(pubd)){dirty=false;ls.del(KD);status()}},
+  'f-more':()=>$('f-f').insertAdjacentHTML('beforeend',factRow()),'f-c':()=>F.k?fiche(F.k):G.close(),'f-x':()=>{F.img=null;$('f-pv').innerHTML='';b.hidden=true},
+  'f-del':()=>{const k=F.k;change(()=>{delete db.people[k];db.couples=db.couples.filter(c=>!c.includes(k));for(const x of all())P(x).par=P(x).par.filter(y=>y!==k)});G.close();status('Personne supprimée. « Annuler » la rétablit.')},
+  ex:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='arbre-genealogique.json';a.click()},
+  rs:()=>{db=clone(pubd);dirty=false;hist=[];ls.del(KD);G.close();draw();see();status()}})[b.id]?.()});
+G.addEventListener('cancel',e=>{if($('fm'))e.preventDefault()});
+
+(async()=>{try{pubd=valid(await(await fetch('data.json?'+Date.now(),{cache:'no-store'})).json())}catch{$('h').textContent="L'arbre n'a pas pu se charger. Rechargez la page.";return}
+ db=clone(pubd);let conflict=false;
+ try{const s=JSON.parse(ls.get(KD));if(s?.db){if(s.sent){if(pubd.rev<s.sent){db=valid(s.db);pubd=clone(db)}else ls.del(KD)}else{db=valid(s.db);dirty=true;conflict=s.base!==pubd.rev;if(conflict)pubd.rev=s.base}}}catch{}
+ draw();const z=fitZ();z>=.45?see():center('jp' in db.people?'jp':all()[0],.5);
+ if(dirty)$('mod').textContent='Modifier (brouillon)';new ResizeObserver(()=>app()).observe(S);document.fonts?.ready.then(app)})();
+}</script></body></html>

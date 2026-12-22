@@ -1,0 +1,532 @@
+{
+ "rev": 1,
+ "titre": "La famille Vandenkoornhuyse",
+ "lignee": "antoine",
+ "people": {
+  "gaston": {
+   "p": "Gaston",
+   "n": "Vandenkoornhuyse",
+   "y": "né en 1875",
+   "img": "photos/p_ga.jpg",
+   "docs": [
+    "ga",
+    "li"
+   ],
+   "f": [
+    [
+     "Prénoms",
+     "Léon Gaston Albert"
+    ],
+    [
+     "Naissance",
+     "12 mai 1875 à Pitgam (Nord)"
+    ],
+    [
+     "Domicile",
+     "Esquelbecq (Nord)"
+    ],
+    [
+     "Signalement",
+     "1,69 m, cheveux gris, yeux gris foncé"
+    ]
+   ],
+   "par": []
+  },
+  "lucie": {
+   "p": "Lucie",
+   "n": "Timmerman",
+   "y": "",
+   "docs": [
+    "li"
+   ],
+   "f": [
+    [
+     "Prénoms",
+     "Marie Lucie Eugénie"
+    ]
+   ],
+   "par": []
+  },
+  "paulr": {
+   "p": "Paul",
+   "n": "Robbe",
+   "y": "1876 – 1963",
+   "img": "photos/p_pa.jpg",
+   "docs": [
+    "pa",
+    "no",
+    "li"
+   ],
+   "f": [
+    [
+     "Prénoms",
+     "Paul Edouard Louis"
+    ],
+    [
+     "Naissance",
+     "4 avril 1876 à Renescure (Nord), jour à vérifier"
+    ],
+    [
+     "Décès",
+     "1963"
+    ],
+    [
+     "Domicile",
+     "Renescure, en 1935"
+    ],
+    [
+     "Guerre",
+     "Titulaire de la carte du combattant"
+    ]
+   ],
+   "par": []
+  },
+  "celinec": {
+   "p": "Céline",
+   "n": "Cantreul",
+   "y": "1878 – 1952",
+   "docs": [
+    "no",
+    "li"
+   ],
+   "f": [
+    [
+     "Prénoms",
+     "Augustine Marie Céline"
+    ],
+    [
+     "Naissance",
+     "1878"
+    ],
+    [
+     "Décès",
+     "1952"
+    ]
+   ],
+   "par": []
+  },
+  "gerard": {
+   "p": "Gérard",
+   "n": "Vandenkoornhuyse",
+   "y": "né en 1911",
+   "img": "photos/p_ge.jpg",
+   "par": [
+    "gaston",
+    "lucie"
+   ],
+   "docs": [
+    "ge",
+    "li"
+   ],
+   "f": [
+    [
+     "Prénoms",
+     "Gérard Roger Gaston"
+    ],
+    [
+     "Naissance",
+     "30 décembre 1911 à Esquelbecq (Nord)"
+    ],
+    [
+     "Mariage",
+     "20 août 1938 à Aire-sur-la-Lys"
+    ],
+    [
+     "Métier",
+     "Employé de chemin de fer, puis à la SNCF"
+    ],
+    [
+     "Domicile",
+     "Esquelbecq en 1938, puis 10 avenue Daumier à Arnouville-lès-Gonesse"
+    ],
+    [
+     "Signalement",
+     "Cheveux châtains, yeux bleus"
+    ]
+   ]
+  },
+  "valentine": {
+   "p": "Valentine",
+   "n": "née Robbe",
+   "y": "née en 1912",
+   "img": "photos/p_va.jpg",
+   "par": [
+    "paulr",
+    "celinec"
+   ],
+   "docs": [
+    "va",
+    "li"
+   ],
+   "f": [
+    [
+     "Prénoms",
+     "Valentine Eugénie Florence Léonie"
+    ],
+    [
+     "Naissance",
+     "25 septembre 1912 à Renescure (Nord)"
+    ],
+    [
+     "Mariage",
+     "20 août 1938 à Aire-sur-la-Lys"
+    ],
+    [
+     "Domicile",
+     "Boulevard Foch, Aire-sur-la-Lys"
+    ],
+    [
+     "Signalement",
+     "1,56 m, cheveux châtains, yeux marron"
+    ]
+   ]
+  },
+  "jp": {
+   "p": "Jean Paul",
+   "n": "Vandenkoornhuyse",
+   "y": "",
+   "par": [
+    "gerard",
+    "valentine"
+   ],
+   "docs": [],
+   "f": [
+    [
+     "Prénoms",
+     "Jean Paul Gaston"
+    ]
+   ]
+  },
+  "gilberte": {
+   "p": "Gilberte",
+   "n": "née Haspeslagh",
+   "y": "",
+   "par": [
+    "valere",
+    "maria"
+   ],
+   "docs": [],
+   "f": [
+    [
+     "Nom d'épouse",
+     "Vandenkoornhuyse"
+    ]
+   ]
+  },
+  "valere": {
+   "p": "Valère",
+   "n": "Haspeslagh",
+   "y": "",
+   "par": [
+    "jules",
+    "irma"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "jules": {
+   "p": "Jules",
+   "n": "Haspeslagh",
+   "y": "",
+   "docs": [],
+   "f": [],
+   "par": []
+  },
+  "irma": {
+   "p": "Irma",
+   "n": "De Coq",
+   "y": "",
+   "docs": [],
+   "f": [
+    [
+     "Nom d'épouse",
+     "Haspeslagh"
+    ]
+   ],
+   "par": []
+  },
+  "jerome": {
+   "p": "Jérôme",
+   "n": "Tailleux",
+   "y": "",
+   "docs": [],
+   "f": [],
+   "par": []
+  },
+  "georgine": {
+   "p": "Georgine",
+   "n": "Six",
+   "y": "",
+   "docs": [],
+   "f": [
+    [
+     "Nom d'épouse",
+     "Tailleux"
+    ]
+   ],
+   "par": []
+  },
+  "maria": {
+   "p": "Maria",
+   "n": "Tailleux",
+   "y": "",
+   "par": [
+    "jerome",
+    "georgine"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "andre": {
+   "p": "André",
+   "n": "Haspeslagh",
+   "y": "",
+   "par": [
+    "valere",
+    "maria"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "monique": {
+   "p": "Monique",
+   "n": "née Haspeslagh",
+   "y": "",
+   "par": [
+    "valere",
+    "maria"
+   ],
+   "docs": [],
+   "f": [
+    [
+     "Nom d'épouse",
+     "Petit"
+    ]
+   ]
+  },
+  "joel": {
+   "p": "Joël",
+   "n": "Petit",
+   "y": "",
+   "docs": [],
+   "f": [],
+   "par": []
+  },
+  "jacques": {
+   "p": "Jacques",
+   "n": "Haspeslagh",
+   "y": "",
+   "par": [
+    "valere",
+    "maria"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "cathc": {
+   "p": "Catherine",
+   "n": "née Clément",
+   "y": "",
+   "docs": [],
+   "f": [
+    [
+     "Nom d'épouse",
+     "Haspeslagh"
+    ]
+   ],
+   "par": []
+  },
+  "pierre": {
+   "p": "Pierre",
+   "n": "Haspeslagh",
+   "y": "",
+   "par": [
+    "valere",
+    "maria"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "patrick": {
+   "p": "Patrick",
+   "n": "Haspeslagh",
+   "y": "",
+   "par": [
+    "valere",
+    "maria"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "cathm": {
+   "p": "Catherine",
+   "n": "née Moutardier",
+   "y": "",
+   "docs": [],
+   "f": [
+    [
+     "Nom d'épouse",
+     "Haspeslagh"
+    ]
+   ],
+   "par": []
+  },
+  "celine": {
+   "p": "Céline",
+   "n": "Vandenkoornhuyse",
+   "y": "",
+   "par": [
+    "jp",
+    "gilberte"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "seb": {
+   "p": "Sébastien",
+   "n": "Vandenkoornhuyse",
+   "y": "",
+   "par": [
+    "jp",
+    "gilberte"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "valerie": {
+   "p": "Valérie",
+   "n": "Vandenkoornhuyse",
+   "y": "",
+   "par": [
+    "jp",
+    "gilberte"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "clement": {
+   "p": "Clément",
+   "n": "Vandenkoornhuyse",
+   "y": "né en 1999",
+   "par": [
+    "celine"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "paul": {
+   "p": "Paul",
+   "n": "Vandenkoornhuyse",
+   "y": "né en 2004",
+   "par": [
+    "celine"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "dylan": {
+   "p": "Dylan",
+   "n": "Vandenkoornhuyse",
+   "y": "né en 1996",
+   "par": [
+    "seb"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "antoine": {
+   "p": "Antoine",
+   "n": "Juvenal",
+   "y": "né en 1998",
+   "par": [
+    "valerie"
+   ],
+   "docs": [],
+   "f": []
+  },
+  "jeanne": {
+   "p": "Jeanne",
+   "n": "Juvenal",
+   "y": "née en 2002",
+   "par": [
+    "valerie"
+   ],
+   "docs": [],
+   "f": []
+  }
+ },
+ "couples": [
+  [
+   "gaston",
+   "lucie"
+  ],
+  [
+   "paulr",
+   "celinec"
+  ],
+  [
+   "gerard",
+   "valentine"
+  ],
+  [
+   "jp",
+   "gilberte"
+  ],
+  [
+   "valere",
+   "maria"
+  ],
+  [
+   "monique",
+   "joel"
+  ],
+  [
+   "jacques",
+   "cathc"
+  ],
+  [
+   "patrick",
+   "cathm"
+  ],
+  [
+   "jules",
+   "irma"
+  ],
+  [
+   "jerome",
+   "georgine"
+  ]
+ ],
+ "docs": {
+  "li": {
+   "t": "Livret de famille de Gérard et Valentine",
+   "s": "Aire-sur-la-Lys, 1938",
+   "img": "photos/doc_li.jpg"
+  },
+  "ga": {
+   "t": "Carte d'identité de Gaston",
+   "s": "Préfecture du Nord",
+   "img": "photos/doc_ga.jpg"
+  },
+  "pa": {
+   "t": "Carte du combattant de Paul Robbe",
+   "s": "Lille, 1935",
+   "img": "photos/doc_pa.jpg"
+  },
+  "ge": {
+   "t": "Carte d'identité de Gérard",
+   "s": "Préfecture de police, 1941",
+   "img": "photos/doc_ge.jpg"
+  },
+  "va": {
+   "t": "Carte d'identité de Valentine",
+   "s": "Aire-sur-la-Lys, 1940",
+   "img": "photos/doc_va.jpg"
+  },
+  "no": {
+   "t": "Céline Cantreul et Paul Robbe",
+   "s": "Note manuscrite",
+   "img": "photos/doc_no.jpg"
+  }
+ }
+}
